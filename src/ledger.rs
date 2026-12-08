@@ -14,11 +14,11 @@ use crate::position::{Position, Trade};
 use crate::statement::{Held, Statement};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct Spec {
-    value: Value,
-    margin: Margin,
-    settle: Symbol,
-    expiry: Option<Time>,
+pub struct Spec {
+    pub value: Value,
+    pub margin: Margin,
+    pub settle: Symbol,
+    pub expiry: Option<Time>,
 }
 
 #[derive(Debug, Default)]
@@ -146,6 +146,10 @@ impl Ledger {
             .map(|(&(_, asset), &amount)| (asset, amount))
     }
 
+    pub fn spec(&self, id: InstrumentId) -> Option<Spec> {
+        self.specs.get(&id).copied()
+    }
+
     pub fn avg_entry(&self, id: InstrumentId) -> Option<Px> {
         let p = self.positions.get(&id)?;
         self.specs.get(&id)?.value.price(p.qty, p.entry)
@@ -180,11 +184,8 @@ impl Ledger {
         self.opened.is_some_and(|o| at(ts) < o)
     }
 
-    fn spec(&self, id: InstrumentId) -> Result<Spec, Error> {
-        self.specs
-            .get(&id)
-            .copied()
-            .ok_or(Error::UnknownInstrument(id))
+    fn known(&self, id: InstrumentId) -> Result<Spec, Error> {
+        self.spec(id).ok_or(Error::UnknownInstrument(id))
     }
 
     fn instrument(&mut self, i: &Instrument) -> Result<Applied, Error> {
@@ -208,7 +209,7 @@ impl Ledger {
     }
 
     fn fill(&mut self, f: &Fill, out: &mut Vec<Posting>) -> Result<Applied, Error> {
-        let spec = self.spec(f.instrument)?;
+        let spec = self.known(f.instrument)?;
         if self.fills.contains(&f.exec) {
             return Ok(Applied::Duplicate);
         }
@@ -264,7 +265,7 @@ impl Ledger {
                 fee_asset,
                 ..
             } => {
-                let spec = self.spec(*instrument)?;
+                let spec = self.known(*instrument)?;
                 let mut p = self.position(*instrument);
                 let t = ov(p.trade(spec.value, neg(p.qty)?, *px))?;
                 trade_lines(out, *instrument, spec, &t)?;
@@ -293,7 +294,7 @@ impl Ledger {
             if p.is_flat() {
                 continue;
             }
-            let spec = self.spec(id)?;
+            let spec = self.known(id)?;
             if spec.settle != asset {
                 continue;
             }
@@ -388,7 +389,7 @@ impl Ledger {
             if p.is_flat() {
                 continue;
             }
-            let spec = self.spec(id)?;
+            let spec = self.known(id)?;
             let Some(m) = mark(id) else {
                 missing.push(id);
                 continue;

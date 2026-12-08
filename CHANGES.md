@@ -8,4 +8,5 @@
   basis rebased at settlement and entry kept, idempotence on exec and
   event ids, `Stale` before the opening statement, `equity` over marks,
   and `Statement` encode and decode with bin_prot. Queries
-  `balances(book)` by asset and `avg_entry` / `avg_basis` per position.
+  `balances(book)` by asset, `avg_entry` / `avg_basis` per position and
+  `spec(id)`.

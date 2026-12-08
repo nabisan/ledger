@@ -12,6 +12,6 @@ pub use book::{Balance, Book, Posting};
 pub use entry::{Applied, Entry};
 pub use equity::Equity;
 pub use error::Error;
-pub use ledger::Ledger;
+pub use ledger::{Ledger, Spec};
 pub use position::{Position, Trade};
 pub use statement::{Held, Statement};

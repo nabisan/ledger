@@ -4,5 +4,5 @@
 - PRIORITY: 90
 - TAGS: release
 
-Tag after venue v0.2.0 is tagged and the dependency moves from the rev to
+Tag after venue v0.3.0 is tagged and the dependency moves from the rev to
 the tag.

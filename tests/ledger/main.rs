@@ -30,7 +30,7 @@ use postings::{
 };
 use queries::{
     avg_entry_and_basis_after_settlement, avg_of_flat_or_unknown_is_none,
-    balances_of_one_book_by_asset,
+    balances_of_one_book_by_asset, spec_of_known_instrument,
 };
 use settlement::{
     future_delivery_then_settlement, missing_price_is_refused, open_past_expiry_is_refused,
@@ -71,4 +71,5 @@ expect_test::main!(
     avg_entry_and_basis_after_settlement,
     avg_of_flat_or_unknown_is_none,
     balances_of_one_book_by_asset,
+    spec_of_known_instrument,
 );

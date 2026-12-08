@@ -1,5 +1,6 @@
-use ledger::{Book, Ledger};
+use ledger::{Book, Ledger, Spec};
 use venue::{Amount, Px};
+use venue::{Margin, Value};
 
 use crate::common::{book, buy, id, option, perp, sell, settlement, sym, transfer};
 
@@ -53,5 +54,20 @@ pub(crate) fn balances_of_one_book_by_asset() {
             (sym("BTC"), Amount::lit("-1.5")),
             (sym("USDC"), Amount::lit("-250"))
         ]
+    );
+}
+
+pub(crate) fn spec_of_known_instrument() {
+    let mut l = Ledger::new();
+    assert_eq!(l.spec(id("PERP")), None);
+    book(&mut l, &perp());
+    assert_eq!(
+        l.spec(id("PERP")),
+        Some(Spec {
+            value: Value::Inverse(Amount::lit("1")),
+            margin: Margin::Variation,
+            settle: sym("BTC"),
+            expiry: None,
+        })
     );
 }
