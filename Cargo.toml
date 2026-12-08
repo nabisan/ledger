@@ -1,0 +1,30 @@
+[package]
+name = "ledger"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/nabisan/ledger"
+
+[dependencies]
+bin_prot = { git = "https://github.com/nabisan/bin_prot", tag = "v0.3.0" }
+time_ns = { git = "https://github.com/nabisan/time_ns", tag = "v0.2.0" }
+venue = { git = "https://github.com/nabisan/venue", rev = "fac6b5c1e8f45218258aaf69c8cd0267b6a16c2c" }
+
+[dev-dependencies]
+expect_test = { git = "https://github.com/nabisan/expect_test", tag = "v0.1.0" }
+
+[[test]]
+name = "ledger"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+must_use_candidate = "allow"
+missing_panics_doc = "allow"
+missing_errors_doc = "allow"

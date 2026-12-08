@@ -1,0 +1,10 @@
+## Unreleased
+
+## Release v0.1.0
+
+- Initial release: `Ledger` with atomic `apply` over `Entry` (instrument,
+  fill, account event), books `Cash`, `Unsettled`, `Holding`, `Realized`,
+  `Funding`, `Fees`, `Capital` per asset, average-cost `Position` with
+  basis rebased at settlement and entry kept, idempotence on exec and
+  event ids, `Stale` before the opening statement, `equity` over marks,
+  and `Statement` encode and decode with bin_prot.
