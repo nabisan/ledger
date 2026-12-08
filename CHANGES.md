@@ -7,4 +7,5 @@
   `Funding`, `Fees`, `Capital` per asset, average-cost `Position` with
   basis rebased at settlement and entry kept, idempotence on exec and
   event ids, `Stale` before the opening statement, `equity` over marks,
-  and `Statement` encode and decode with bin_prot.
+  and `Statement` encode and decode with bin_prot. Queries
+  `balances(book)` by asset and `avg_entry` / `avg_basis` per position.

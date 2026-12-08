@@ -92,7 +92,7 @@ dependencies = [
 [[package]]
 name = "venue"
 version = "0.2.0"
-source = "git+https://github.com/nabisan/venue?rev=fac6b5c1e8f45218258aaf69c8cd0267b6a16c2c#fac6b5c1e8f45218258aaf69c8cd0267b6a16c2c"
+source = "git+https://github.com/nabisan/venue?rev=b35b57ad3370529cf1eb73d4a69b5cd5208db43a#b35b57ad3370529cf1eb73d4a69b5cd5208db43a"
 dependencies = [
  "async_kernel",
  "bin_prot",

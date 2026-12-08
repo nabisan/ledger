@@ -138,6 +138,24 @@ impl Ledger {
         self.positions.iter().map(|(&i, &p)| (i, p))
     }
 
+    pub fn balances(&self, book: Book) -> impl Iterator<Item = (Symbol, Amount)> + '_ {
+        self.books
+            .iter()
+            .skip_while(move |((b, _), _)| *b < book)
+            .take_while(move |((b, _), _)| *b == book)
+            .map(|(&(_, asset), &amount)| (asset, amount))
+    }
+
+    pub fn avg_entry(&self, id: InstrumentId) -> Option<Px> {
+        let p = self.positions.get(&id)?;
+        self.specs.get(&id)?.value.price(p.qty, p.entry)
+    }
+
+    pub fn avg_basis(&self, id: InstrumentId) -> Option<Px> {
+        let p = self.positions.get(&id)?;
+        self.specs.get(&id)?.value.price(p.qty, p.basis)
+    }
+
     pub fn balance(&self, book: Book, asset: Symbol) -> Amount {
         self.books
             .get(&(book, asset))

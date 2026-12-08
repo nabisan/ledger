@@ -5,6 +5,7 @@ mod equity;
 mod idempotent;
 mod position;
 mod postings;
+mod queries;
 mod settlement;
 mod statement;
 
@@ -26,6 +27,10 @@ use position::{
 use postings::{
     flip_one_fill, funding_then_settlement_sweep, maker_rebate, option_delivery_itm_and_otm,
     premium_open_close_with_fees, transfer_in, variation_open_close,
+};
+use queries::{
+    avg_entry_and_basis_after_settlement, avg_of_flat_or_unknown_is_none,
+    balances_of_one_book_by_asset,
 };
 use settlement::{
     future_delivery_then_settlement, missing_price_is_refused, open_past_expiry_is_refused,
@@ -63,4 +68,7 @@ expect_test::main!(
     open_from_statement_equals_one_run,
     equity_values_holdings_and_upl_per_asset,
     missing_mark_is_refused,
+    avg_entry_and_basis_after_settlement,
+    avg_of_flat_or_unknown_is_none,
+    balances_of_one_book_by_asset,
 );
