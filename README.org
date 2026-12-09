@@ -1,12 +1,9 @@
 #+OPTIONS: ^:nil
 
-ledger: double-entry books for a trading account. Fills and account events
-(funding, settlement, delivery, transfer) become postings that sum to zero
-in every asset. Positions use average cost through the instrument's value
-rule; premium instruments move cash on the trade, variation instruments
-carry P&L in Unsettled until a settlement sweeps it into Cash. apply is
-atomic: an error leaves the books unchanged. Equity is a query over
-explicit marks. No I/O, no clock, no logging.
+ledger: Double-entry books for a trading account.
+
+Fills and account events become postings that sum to zero per asset; apply
+is atomic.
 
 Architectures: x86_64, arm64.
 
