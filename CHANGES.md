@@ -1,5 +1,10 @@
 ## Unreleased
 
+- `avg_entry` and `avg_basis` return `Result<Option<Px>, Error>`: `Ok(None)`
+  when flat, `Err(UnknownInstrument)` for a held position whose instrument
+  is not booked yet (after `open`), `Err(Overflow)` when the average does
+  not fit.
+
 ## Release v0.1.0
 
 - Initial release: `Ledger` with atomic `apply` over `Entry` (instrument,

@@ -150,14 +150,20 @@ impl Ledger {
         self.specs.get(&id).copied()
     }
 
-    pub fn avg_entry(&self, id: InstrumentId) -> Option<Px> {
-        let p = self.positions.get(&id)?;
-        self.specs.get(&id)?.value.price(p.qty, p.entry)
+    pub fn avg_entry(&self, id: InstrumentId) -> Result<Option<Px>, Error> {
+        self.avg(id, |p| p.entry)
     }
 
-    pub fn avg_basis(&self, id: InstrumentId) -> Option<Px> {
-        let p = self.positions.get(&id)?;
-        self.specs.get(&id)?.value.price(p.qty, p.basis)
+    pub fn avg_basis(&self, id: InstrumentId) -> Result<Option<Px>, Error> {
+        self.avg(id, |p| p.basis)
+    }
+
+    fn avg(&self, id: InstrumentId, of: fn(&Position) -> Amount) -> Result<Option<Px>, Error> {
+        let Some(p) = self.positions.get(&id).filter(|p| !p.is_flat()) else {
+            return Ok(None);
+        };
+        let spec = self.known(id)?;
+        ov(spec.value.price(p.qty, of(p))).map(Some)
     }
 
     pub fn balance(&self, book: Book, asset: Symbol) -> Amount {

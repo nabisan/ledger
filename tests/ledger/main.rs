@@ -29,8 +29,8 @@ use postings::{
     premium_open_close_with_fees, transfer_in, variation_open_close,
 };
 use queries::{
-    avg_entry_and_basis_after_settlement, avg_of_flat_or_unknown_is_none,
-    balances_of_one_book_by_asset, spec_of_known_instrument,
+    avg_after_open_needs_instrument, avg_entry_and_basis_after_settlement,
+    avg_of_flat_or_unknown_is_none, balances_of_one_book_by_asset, spec_of_known_instrument,
 };
 use settlement::{
     future_delivery_then_settlement, missing_price_is_refused, open_past_expiry_is_refused,
@@ -69,6 +69,7 @@ expect_test::main!(
     equity_values_holdings_and_upl_per_asset,
     missing_mark_is_refused,
     avg_entry_and_basis_after_settlement,
+    avg_after_open_needs_instrument,
     avg_of_flat_or_unknown_is_none,
     balances_of_one_book_by_asset,
     spec_of_known_instrument,
