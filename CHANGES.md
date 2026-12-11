@@ -4,7 +4,7 @@
   when flat, `Err(UnknownInstrument)` for a held position whose instrument
   is not booked yet (after `open`), `Err(Overflow)` when the average does
   not fit.
-- `venue` v0.3.1.
+- `venue` v0.4.0.
 
 ## Release v0.1.0
 
